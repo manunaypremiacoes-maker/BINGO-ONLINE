@@ -1,0 +1,61 @@
+<div class="globo">
+  <span id="numero">--</span>
+</div>
+
+<button onclick="sortearNumero()">🎰 Sortear</button>
+.globo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00c6ff, #0072ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: white;
+  font-weight: bold;
+  margin: 20px auto;
+  animation: none;
+}
+
+.girando {
+  animation: girar 0.5s linear infinite;
+}
+
+@keyframes girar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #ff0066;
+  color: white;
+  cursor: pointer;
+}
+let numeros = [];
+
+function sortearNumero() {
+  if (numeros.length === 90) {
+    alert("Todos os números já foram sorteados!");
+    return;
+  }
+
+  const globo = document.querySelector(".globo");
+  globo.classList.add("girando");
+
+  setTimeout(() => {
+    let numero;
+    do {
+      numero = Math.floor(Math.random() * 90) + 1;
+    } while (numeros.includes(numero));
+
+    numeros.push(numero);
+    document.getElementById("numero").innerText = numero;
+
+    globo.classList.remove("girando");
+  }, 1500);
+}
